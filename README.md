@@ -33,7 +33,7 @@ A beautiful, modern Flask web application that provides astronomical calculation
 
 1. **Clone or download the project**
    ```bash
-   cd "imd viewer meuseum"
+   cd "Sky-Events "
    ```
 
 2. **Install dependencies**
@@ -52,7 +52,7 @@ A beautiful, modern Flask web application that provides astronomical calculation
 ## 📁 Project Structure
 
 ```
-imd viewer meuseum/
+Sky-Events /
 ├── app.py                 # Main Flask application
 ├── requirements.txt       # Python dependencies
 ├── README.md             # This file
