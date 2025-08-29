@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌌 Sky Events - Astronomical Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <!-- Main Content - Only Sky Events Table -->
+    <main class="main-container">
+        <!-- Sky Events Section -->
+        <section class="card sky-events-card">
+            <div class="card-header">
+                <div class="card-icon">🌠</div>
+              <center><h2>Sky Events - <span id="currentDate"></span></h2></center>  
+            </div>
+            
+            <div class="controls-section">
+                <div class="date-controls">
+                    <label class="date-label">
+                        <div class="date-input-wrapper">
+                            <input type="date" id="datePicker" class="date-input" />
+                            <div class="date-input-glow"></div>
+                        </div>
+                    </label>
+                    <button id="fetchBtn" class="fetch-button">
+                        <span class="button-text">Show Sky Events</span>
+                        <div class="button-glow"></div>
+                        <div class="button-particles"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="status" class="status-container hidden">
+                <div class="loading-animation">
+                    <div class="orbit">
+                        <div class="satellite"></div>
+                    </div>
+                    <span class="loading-text">Calculating celestial events...</span>
+                </div>
+            </div>
+
+            <div id="tableWrap" class="table-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Object</th>
+                                <th>Rise</th>
+                                <th>Rise_dir</th>
+                                <th>Transit</th>
+                                <th>Transit_dir</th>
+                                <th>Set</th>
+                                <th>Set_dir</th>
+                                <th>Elevation</th>
+                                <th>Azimuth</th>
+                                <th>Visible</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
